@@ -2,7 +2,7 @@
   "id": "AnkiSpireLinkSts2",
   "name": "Anki Spire Link 2",
   "author": "a17, Codex",
-  "description": "Review a real Anki card before playing normal cards in single-player Slay the Spire 2, then receive the original Anki Spire Link rewards.",
+  "description": "在《杀戮尖塔 2》单人战斗中打牌前联动 Anki 复习，或切到仅奖励模式直接获得可自定义奖励。",
   "version": "v0.5.0",
   "has_pck": false,
   "has_dll": true,
