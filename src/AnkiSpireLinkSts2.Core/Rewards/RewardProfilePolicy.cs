@@ -1,0 +1,123 @@
+namespace AnkiSpireLinkSts2.Core.Rewards;
+
+public static class RewardProfilePolicy
+{
+    public static RewardProfilePreset? PresetFor(RewardPresetProfile profile) =>
+        profile switch
+        {
+            RewardPresetProfile.LearningFocused => new RewardProfilePreset(
+                Profile: profile,
+                DisplayName: "学习优先",
+                Description: "奖励小、打断少、金币和遗物战斗后领取，适合真想背卡且不想破坏平衡。",
+                UseCustomAnkiReviewRewards: true,
+                AnkiAgainReward: Reward(1, 2, 0, 0, 0, 0, 0, 0, 0),
+                AnkiHardReward: Reward(1, 4, 0, 0, 0, 0, 0, 0, 0),
+                AnkiGoodReward: Reward(1, 0, 0, 0, 1, 0, 0, 0, 0),
+                AnkiEasyReward: Reward(1, 0, 0, 1, 1, 0, 0, 0, 0),
+                RewardOnlyMode: RewardOnlyMode.LightPractice,
+                RewardOnlyCustomReward: Reward(1, 3, 0, 0, 1, 0, 0, 0, 0),
+                QueueGoldAndRelicsUntilPostCombat: true,
+                AnkiReviewRelicChancePercent: 3,
+                RewardOnlyLightPracticeRelicChancePercent: 3,
+                RewardOnlyStableResourcesRelicChancePercent: 4,
+                RewardOnlyCardBurstRelicChancePercent: 5,
+                RewardOnlyTreasureRushRelicChancePercent: 6,
+                RewardOnlyCustomRelicChancePercent: 3,
+                RelicRewardMode: RelicRewardMode.WeightedRandom,
+                CommonRelicWeight: 80,
+                UncommonRelicWeight: 18,
+                RareRelicWeight: 2),
+            RewardPresetProfile.Balanced => new RewardProfilePreset(
+                Profile: profile,
+                DisplayName: "平衡",
+                Description: "保留当前原版联动手感，奖励明显但不过度改动设置。",
+                UseCustomAnkiReviewRewards: false,
+                AnkiAgainReward: RewardPolicy.DefaultCustomSettingsFor(AnkiEase.Again),
+                AnkiHardReward: RewardPolicy.DefaultCustomSettingsFor(AnkiEase.Hard),
+                AnkiGoodReward: RewardPolicy.DefaultCustomSettingsFor(AnkiEase.Good),
+                AnkiEasyReward: RewardPolicy.DefaultCustomSettingsFor(AnkiEase.Easy),
+                RewardOnlyMode: RewardOnlyMode.LightPractice,
+                RewardOnlyCustomReward: RewardOnlyCustomSettings.Default,
+                QueueGoldAndRelicsUntilPostCombat: false,
+                AnkiReviewRelicChancePercent: 8,
+                RewardOnlyLightPracticeRelicChancePercent: 8,
+                RewardOnlyStableResourcesRelicChancePercent: 8,
+                RewardOnlyCardBurstRelicChancePercent: 8,
+                RewardOnlyTreasureRushRelicChancePercent: 8,
+                RewardOnlyCustomRelicChancePercent: 8,
+                RelicRewardMode: RelicRewardMode.WeightedRandom,
+                CommonRelicWeight: 70,
+                UncommonRelicWeight: 25,
+                RareRelicWeight: 5),
+            RewardPresetProfile.PowerFantasy => new RewardProfilePreset(
+                Profile: profile,
+                DisplayName: "爽玩",
+                Description: "奖励更强，遗物概率更高，适合把学习反馈做得更有成就感。",
+                UseCustomAnkiReviewRewards: false,
+                AnkiAgainReward: RewardPolicy.DefaultCustomSettingsFor(AnkiEase.Again),
+                AnkiHardReward: RewardPolicy.DefaultCustomSettingsFor(AnkiEase.Hard),
+                AnkiGoodReward: RewardPolicy.DefaultCustomSettingsFor(AnkiEase.Good),
+                AnkiEasyReward: RewardPolicy.DefaultCustomSettingsFor(AnkiEase.Easy),
+                RewardOnlyMode: RewardOnlyMode.CardBurst,
+                RewardOnlyCustomReward: Reward(2, 0, 0, 1, 1, 1, 0, 0, 15),
+                QueueGoldAndRelicsUntilPostCombat: false,
+                AnkiReviewRelicChancePercent: 20,
+                RewardOnlyLightPracticeRelicChancePercent: 15,
+                RewardOnlyStableResourcesRelicChancePercent: 20,
+                RewardOnlyCardBurstRelicChancePercent: 25,
+                RewardOnlyTreasureRushRelicChancePercent: 35,
+                RewardOnlyCustomRelicChancePercent: 20,
+                RelicRewardMode: RelicRewardMode.WeightedRandom,
+                CommonRelicWeight: 50,
+                UncommonRelicWeight: 35,
+                RareRelicWeight: 15),
+            RewardPresetProfile.Hardcore => new RewardProfilePreset(
+                Profile: profile,
+                DisplayName: "硬核",
+                Description: "奖励克制，答错不给永久成长，适合希望游戏挑战更稳定的人。",
+                UseCustomAnkiReviewRewards: true,
+                AnkiAgainReward: Reward(1, 0, 0, 0, 0, 0, 0, 0, 0),
+                AnkiHardReward: Reward(1, 2, 0, 0, 0, 0, 0, 0, 0),
+                AnkiGoodReward: Reward(1, 0, 0, 0, 1, 0, 0, 0, 0),
+                AnkiEasyReward: Reward(1, 0, 0, 1, 1, 0, 0, 0, 0),
+                RewardOnlyMode: RewardOnlyMode.LightPractice,
+                RewardOnlyCustomReward: Reward(1, 2, 0, 0, 0, 0, 0, 0, 0),
+                QueueGoldAndRelicsUntilPostCombat: true,
+                AnkiReviewRelicChancePercent: 0,
+                RewardOnlyLightPracticeRelicChancePercent: 0,
+                RewardOnlyStableResourcesRelicChancePercent: 1,
+                RewardOnlyCardBurstRelicChancePercent: 2,
+                RewardOnlyTreasureRushRelicChancePercent: 3,
+                RewardOnlyCustomRelicChancePercent: 0,
+                RelicRewardMode: RelicRewardMode.WeightedRandom,
+                CommonRelicWeight: 90,
+                UncommonRelicWeight: 10,
+                RareRelicWeight: 0),
+            _ => null
+        };
+
+    public static string DescriptionFor(RewardPresetProfile profile) =>
+        PresetFor(profile)?.Description
+            ?? "自定义不会覆盖任何奖励滑条；请直接在奖励编辑和遗物高级页手动调整。";
+
+    private static RewardOnlyCustomSettings Reward(
+        int multiplier,
+        int block,
+        int maxHp,
+        int energy,
+        int draw,
+        int temporaryStrength,
+        int temporaryDexterity,
+        int heal,
+        int gold) =>
+        new RewardOnlyCustomSettings(
+            multiplier,
+            block,
+            maxHp,
+            energy,
+            draw,
+            temporaryStrength,
+            temporaryDexterity,
+            heal,
+            gold).Normalize();
+}

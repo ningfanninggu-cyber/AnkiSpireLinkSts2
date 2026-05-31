@@ -1,0 +1,77 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Sts2Path Condition="'$(Sts2Path)' == '' and '$(OS)' == 'Windows_NT'">C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2</Sts2Path>
+    <Sts2Path Condition="'$(Sts2Path)' == ''">$(HOME)/Library/Application Support/Steam/steamapps/common/Slay the Spire 2</Sts2Path>
+    <Sts2AppPath Condition="'$(Sts2AppPath)' == '' and '$(OS)' != 'Windows_NT'">$(Sts2Path)/SlayTheSpire2.app</Sts2AppPath>
+    <Sts2AppPath Condition="'$(Sts2AppPath)' == ''">$(Sts2Path)</Sts2AppPath>
+    <Sts2DataDir Condition="'$(Sts2DataDir)' == '' and '$(OS)' == 'Windows_NT'">$(Sts2Path)/data_sts2_windows_x86_64</Sts2DataDir>
+    <Sts2DataDir Condition="'$(Sts2DataDir)' == ''">$(Sts2AppPath)/Contents/Resources/data_sts2_macos_arm64</Sts2DataDir>
+    <ModsPath Condition="'$(ModsPath)' == '' and '$(OS)' == 'Windows_NT'">$(Sts2Path)/mods/</ModsPath>
+    <ModsPath Condition="'$(ModsPath)' == ''">$(Sts2AppPath)/Contents/MacOS/mods/</ModsPath>
+    <BaseLibPath Condition="'$(BaseLibPath)' == ''">$(ModsPath)BaseLib/BaseLib.dll</BaseLibPath>
+    <ModId>AnkiSpireLinkSts2</ModId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\AnkiSpireLinkSts2.Core\Anki\*.cs" Link="Core\Anki\%(Filename)%(Extension)" />
+    <Compile Include="..\AnkiSpireLinkSts2.Core\Cards\*.cs" Link="Core\Cards\%(Filename)%(Extension)" />
+    <Compile Include="..\AnkiSpireLinkSts2.Core\Gameplay\*.cs" Link="Core\Gameplay\%(Filename)%(Extension)" />
+    <Compile Include="..\AnkiSpireLinkSts2.Core\Rewards\*.cs" Link="Core\Rewards\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="AnkiSpireLinkSts2.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup Condition="Exists('$(Sts2DataDir)')">
+    <Reference Include="0Harmony">
+      <HintPath>$(Sts2DataDir)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GodotSharp">
+      <HintPath>$(Sts2DataDir)/GodotSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="sts2">
+      <HintPath>$(Sts2DataDir)/sts2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BaseLib">
+      <HintPath>$(BaseLibPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>AnkiSpireLinkSts2</AssemblyName>
+    <RootNamespace>AnkiSpireLinkSts2.Mod</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NoWarn>$(NoWarn);MSB3270</NoWarn>
+  </PropertyGroup>
+
+  <Target Name="CheckSts2DependencyPaths" BeforeTargets="ResolveReferences">
+    <Error
+      Text="Slay the Spire 2 data not found at '$(Sts2DataDir)'."
+      Condition="'$(Sts2DataDir)' == '' or !Exists('$(Sts2DataDir)')" />
+    <Error
+      Text="BaseLib not found at '$(BaseLibPath)'. Install BaseLib in the Slay the Spire 2 mods folder before building."
+      Condition="'$(BaseLibPath)' == '' or !Exists('$(BaseLibPath)')" />
+  </Target>
+
+  <Target Name="CopyToSts2ModsFolderOnBuild" AfterTargets="Build">
+    <Message Text="Copying AnkiSpireLinkSts2 to $(ModsPath)$(ModId)/" Importance="high" />
+    <MakeDir Directories="$(ModsPath)$(ModId)/" />
+    <Delete Files="$(ModsPath)$(ModId)/AnkiSpireLinkSts2.config.json" Condition="Exists('$(ModsPath)$(ModId)/AnkiSpireLinkSts2.config.json')" />
+    <Delete Files="$(ModsPath)$(ModId)/AnkiSpireLinkSts2.Core.dll" Condition="Exists('$(ModsPath)$(ModId)/AnkiSpireLinkSts2.Core.dll')" />
+    <Delete Files="$(ModsPath)$(ModId)/AnkiSpireLinkSts2.Core.pdb" Condition="Exists('$(ModsPath)$(ModId)/AnkiSpireLinkSts2.Core.pdb')" />
+    <Delete Files="$(ModsPath)$(ModId)/$(TargetName).pdb" Condition="!Exists('$(TargetDir)$(TargetName).pdb') and Exists('$(ModsPath)$(ModId)/$(TargetName).pdb')" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModsPath)$(ModId)/" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(ModsPath)$(ModId)/" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+    <Copy SourceFiles="$(ProjectDir)AnkiSpireLinkSts2.json" DestinationFolder="$(ModsPath)$(ModId)/" />
+    <Copy SourceFiles="$(ProjectDir)AnkiSpireLinkSts2.config" DestinationFolder="$(ModsPath)$(ModId)/" Condition="!Exists('$(ModsPath)$(ModId)/AnkiSpireLinkSts2.config')" />
+  </Target>
+
+</Project>

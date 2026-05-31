@@ -1,0 +1,34 @@
+Anki 杀戮尖塔 2 联动 - 源码包说明
+
+这个源码包包含当前项目的源码、测试、打包脚本和中文说明。它不是玩家安装包。
+
+包含内容：
+- AnkiSpireLinkSts2.sln：解决方案文件。
+- src/AnkiSpireLinkSts2.Core：AnkiConnect、奖励策略、牌效倍率、节奏限制等纯逻辑代码。
+- src/AnkiSpireLinkSts2.Mod：STS2 / BaseLib-StS2 / Harmony 接入代码、mod manifest、默认配置。
+- tests/AnkiSpireLinkSts2.Core.Tests：回归测试、安全测试、随机/矩阵测试。
+- packaging/windows-one-click：Windows 一键安装包脚本和中文说明模板。
+- tools：打包脚本与真实 AnkiConnect 冒烟测试脚本。
+- README.md、使用说明.md、完整中文操作说明书.md：项目说明和使用教程。
+
+不包含内容：
+- 不包含编译后的 bin/obj 目录。
+- 不包含 dist 里的 Windows 安装 zip。
+- 不包含 .tools 本地 dotnet 缓存。
+- 不包含 BaseLib.dll / BaseLib.pck / BaseLib.json。
+- 不包含 Slay the Spire 2 游戏文件。
+
+构建前需要：
+- 已安装 Slay the Spire 2。
+- 游戏 mods 目录里已有 BaseLib-StS2，或者打包时通过 BASELIB_SOURCE 指向 BaseLib 文件夹。
+- 本机有可用 dotnet；本项目当前使用 net9.0。
+
+常用命令：
+- 格式检查：dotnet format --verify-no-changes
+- 构建检查：dotnet build -warnaserror
+- 测试：dotnet test --no-build
+- 生成 Windows 一键包：./tools/build-windows-one-click-package.sh
+
+备注：
+- 玩家只想安装使用时，请用 AnkiSpireLinkSts2-Windows-OneClick-With-BaseLib.zip。
+- 这个源码包适合给开发者审查、修改、重新构建或继续维护。
